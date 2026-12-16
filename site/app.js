@@ -122,7 +122,8 @@ msT.forEach(([k,a,r,fk,c,i24,cnt],row)=>{for(let i=1;i<=cnt;i++)add('ms','A',0,k
 const DEF={phone:'012 510 1164',fal:'…………',ad:'',wafi:{}};
 const S={st:{},prices:{},cfg:{...DEF,wafi:{}},sched:{},live:false,editing:false,who:'',f:{p:'all',r:'all',fk:'all',kind:'all',max:0,only:true,sort:'pa'},bld:{}};
 try{S.who=localStorage.getItem('alsami_store_who')||''}catch(e){}
-const known=()=>S.live;
+S.cached=0;/* وقت آخر حالة محفوظة على الجهاز، تنعرض لين توصل الحالة الحية */
+const known=()=>S.live||!!S.cached;
 const stOf=u=>{const x=S.st[u.id];return x&&(x.s==='r'||x.s==='s')?x.s:'a'};
 const isAv=u=>stOf(u)==='a';
 const price=t=>({...t.pr,...(S.prices[t.key]||{})});
@@ -171,25 +172,41 @@ async function api(path,opt={}){
     return j;
   }finally{clearTimeout(tm)}
 }
-let ver=null,loading=null;
+let ver=null,loading=null,retryT=0,fails=0,lastOk=0;
 function apply(j){
   S.st=j.units||{};S.prices=j.prices||{};S.sched=j.sched||{};
   const c=j.settings||{};S.cfg={...DEF,...c,wafi:{...(c.wafi||{})}};
   ver=j.v||null;
 }
+/* آخر حالة وصلت تنحفظ على الجهاز، عشان تطلع فوراً في الفتحة الجاية لين تصحى الخدمة */
+const CK='alsami_store_state_v1';
+function saveCache(j){try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),j}))}catch(e){}}
+function readCache(){try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.j&&c.t&&Date.now()-c.t<14*864e5)return c}catch(e){}return null}
+function ago(t){const m=Math.max(0,Math.round((Date.now()-t)/60000)),h=Math.round(m/60),d=Math.round(m/1440);
+  const n=(v,one,two,few,many)=>v==1?one:v==2?two:v<=10?v+' '+few:v+' '+many;
+  return m<1?'قبل لحظات':m<60?'قبل '+n(m,'دقيقة','دقيقتين','دقائق','دقيقة'):m<1440?'قبل '+n(h,'ساعة','ساعتين','ساعات','ساعة'):'قبل '+n(d,'يوم','يومين','أيام','يوم')}
 function load(force){
   if(loading)return loading;
-  const wake=setTimeout(()=>{if(!S.live)setNote('حالة الشقق تتحمّل… الخدمة تصحى من السكون وقد تاخذ دقيقة')},4000);
+  clearTimeout(retryT);
+  const wake=setTimeout(()=>{if(!S.live)setNote(S.cached?`المعروض آخر حالة محفوظة على جهازك (${ago(S.cached)})، ونحدّثها الحين…`:'نجهّز حالة الشقق… أول فتح بعد فترة هدوء ياخذ حتى دقيقة')},3000);
   loading=(async()=>{
     try{const j=await api('/api/state'+(ver&&!force?'?v='+encodeURIComponent(ver):''));
-      const first=!S.live;S.live=true;setNote('');
-      if(j){apply(j);rerender()}else if(first)rerender();
+      const first=!S.live;S.live=true;S.cached=0;fails=0;lastOk=Date.now();setNote('');
+      if(j){apply(j);saveCache(j);rerender()}else if(first)rerender();
       if(sh.u&&$('#shareM').classList.contains('on'))makePost();
-    }catch(e){if(!S.live)setNote('تعذّر تحميل حالة الشقق الحين، نعيد المحاولة تلقائياً')}
+    }catch(e){fails++;
+      const why=e.status===503?'خدمة الحالة ما وصلت لقاعدة البيانات':'ما قدرنا نوصل لخدمة الحالة';
+      if(!S.live){
+        setNote(S.cached?`${why}. المعروض آخر حالة محفوظة على جهازك (${ago(S.cached)})، ونعيد المحاولة تلقائياً`:`${why} الحين، ونعيد المحاولة تلقائياً`);
+        retryT=setTimeout(()=>load(true),Math.min(5000*fails,20000));
+      }else if(fails>=3)setNote(`آخر تحديث للحالة ${ago(lastOk)}، ونحاول نتصل بخدمة الحالة`);
+    }
     finally{clearTimeout(wake);loading=null}
   })();
   return loading;
 }
+/* الحفظ ما يصير على حالة قديمة: لازم توصل الحالة الحية أول */
+function needLive(){if(S.live)return true;toast('لحظة، نجيب آخر حالة من الخدمة قبل الحفظ');load(true);return false}
 
 /* ---------- واجهة ---------- */
 const view=$('#view');
@@ -458,6 +475,7 @@ $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target==m)m.classLis
 
 /* ---------- الحفظ ---------- */
 async function setStatus(us,s,note){
+  if(!needLive())return false;
   const ids=us.map(u=>u.id),prev={};ids.forEach(id=>{prev[id]=S.st[id]});
   ids.forEach(id=>{if(s==='a')delete S.st[id];else S.st[id]={s,note:note||'',by:S.who,at:new Date().toISOString()}});rerender(true);
   try{await api('/api/units',{method:'POST',body:{ids,s,note:note||'',by:S.who}});
@@ -468,6 +486,7 @@ async function setStatus(us,s,note){
 async function savePrices(tk){
   const t=T[tk],o={};$$('[data-pk]').forEach(i=>{const v=+String(i.value).replace(/[^\d.]/g,'');if(v>0)o[i.dataset.pk]=Math.round(v)});
   if(!o.cash){toast('اكتب سعر الكاش');return}
+  if(!needLive())return;
   try{await api('/api/price/'+encodeURIComponent(tk),{method:'PUT',body:{price:o,by:S.who}});S.prices[tk]=o;rerender(true);toast('انحفظت الأسعار لـ'+countTxt(t.units.length));load(true)}
   catch(e){toast('ما انحفظت الأسعار')}
 }
@@ -486,6 +505,7 @@ async function saveCfg(){
   const sc={},warn=[];
   $$('[data-sched]').forEach(a=>{const [pid,k]=a.dataset.sched.split('|');const st=parseSched(a.value);(sc[pid]=sc[pid]||{})[k]=st;
     const sum=st.reduce((s,x)=>s+x.p,0);if(st.length&&Math.abs(sum-100)>.01)warn.push(`${P[pid].name}: ${sum}%`)});
+  if(!needLive())return;
   try{
     await api('/api/settings',{method:'PUT',body:{settings:c,by:S.who}});
     for(const pid of Object.keys(sc)){if(JSON.stringify(sc[pid])!==JSON.stringify(S.sched[pid]||null))await api('/api/sched/'+pid,{method:'PUT',body:{sched:sc[pid],by:S.who}})}
@@ -655,6 +675,7 @@ $('#shCopy').addEventListener('click',async e=>{const cap=e.currentTarget.datase
 /* ---------- البداية ---------- */
 try{if(sessionStorage.getItem('alsami_store_edit')==='1'){S.editing=true;$('#owner').hidden=false;$('#editBtn').setAttribute('aria-pressed','true')}}catch(e){}
 $('#whoIn').value=S.who;
+{const c=readCache();if(c){apply(c.j);S.cached=c.t}}
 go();
 load(true);
 setInterval(()=>{if(document.visibilityState==='visible')load()},25000);
