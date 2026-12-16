@@ -1,0 +1,13 @@
+{
+  "name": "alsami-store-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "متجر السامي العقارية — خدمة حالة الشقق",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "4.22.3",
+    "pg": "8.13.1"
+  }
+}
