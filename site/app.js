@@ -18,8 +18,8 @@ const nd=v=>String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d
 /* ---------- المشاريع ---------- */
 const PJ=[
  {id:'it',name:'إطلالة تاورز',dist:'درب الحرمين',pill:'درب الحرمين · جدة',bl:'برج',roof:'الروف',
-  line:'أبراج سكنية في درب الحرمين بجوار الحديقة المركزية والممشى، بمرافق متكاملة وتشطيب فندقي، ودقائق من محطة قطار الحرمين.',
-  sub:'دقائق من محطة الحرمين والسلام مول',
+  line:'أبراج سكنية في درب الحرمين بجوار الحديقة المركزية والممشى، بمرافق متكاملة وتشطيب فندقي، وقريبة من محطة قطار الحرمين.',
+  sub:'قريبة من محطة الحرمين والسلام مول',
   photos:['it-hero','it-sunset','it-wide','it-roof','it-living','it-majlis','it-bed','it-kitchen','it-terrace'],roofPhoto:'it-roof',
   wafi:'1029',wafiTo:'2027-05-19',
   pay:[{k:'p50',l:'تقسيط بدفعة أولى 50%'},{k:'p30',l:'تقسيط بدفعة أولى 30%'}],
@@ -28,19 +28,19 @@ const PJ=[
   near:[['الحديقة المركزية والممشى',''],['محطة قطار الحرمين',''],['السلام مول',''],['الأندلس مول',''],['مستشفى شرق جدة',''],['جامعة الملك عبدالعزيز','']],
   bullets:['ضمان إنشائي 30 سنة','مسبح ونادي رياضي وملعب بادل','بيت ذكي ومراقبة 24/7','اتحاد ملاك مجاني سنة']},
  {id:'nh',name:'نيو هيلز',dist:'أبحر الجنوبية',pill:'أبحر الجنوبية · شمال جدة',bl:'عمارة',roof:'الملحق',
-  line:'عمائر سكنية في أبحر الجنوبية شمال جدة، دقائق من شرم أبحر وقناة مرافي، بمرافق رياضية وعائلية وتشطيب فندقي.',
-  sub:'دقائق من شرم أبحر وقناة مرافي',
+  line:'عمائر سكنية في أبحر الجنوبية شمال جدة، على بعد 1 كم من شرم أبحر وقريبة من قناة مرافي، بمرافق رياضية وعائلية وتشطيب فندقي.',
+  sub:'1 كم من شرم أبحر · قريبة من قناة مرافي',
   photos:['nh-hero','nh-night','nh-bld','nh-aerial','nh-roof','nh-lobby','nh-living','nh-bed','nh-terrace','nh-track'],roofPhoto:'nh-roof',
   wafi:'1255',wafiTo:'2028-09-01',
   pay:[{k:'wafi',l:'تقسيط على وافي'}],
   feats:['مسار جري','نادي رياضي','منطقة ألعاب أطفال','مدخل بطابع فندقي','6 بوابات خاصة','مصعدين لكل عمارة','مواقف خاصة','مواقف ذوي الهمم','مسطحات خضراء','جلسات عائلية وأماكن شواء','بيت ذكي ودخول ذكي','تشطيب فندقي','نوافذ بانورامية','عزل حراري ومائي','أبواب WPC'],
   warr:['ضمان إنشائي 30 سنة','ضمان الخدمات 10 سنوات','وثيقة تأمين على المبنى 10 سنوات','اتحاد ملاك مجاني 3 سنوات'],
-  near:[['شرم أبحر','1 كم'],['قناة مرافي المائية',''],['سوبر دوم',''],['مشروع سفن',''],['مطار الملك عبدالعزيز',''],['مستشفى الملك فيصل التخصصي',''],['مدينة الملك عبدالله الرياضية','']],
-  services:['مولين تجاريين','مسجد','مستوصف طبي','مجمع مدارس','حدائق'],
+  near:[['شرم أبحر','1 كم'],['قناة مرافي المائية',''],['سوبر دوم',''],['مشروع سفن',''],['مطار الملك عبدالعزيز',''],['مستشفى الملك فيصل ومركز الأبحاث',''],['مدينة الملك عبدالله الرياضية','']],
+  services:['منطقة تجارية ومولات','مسجد','مستوصف طبي','مجمع مدارس','حدائق'],
   bullets:['ضمان إنشائي 30 سنة','اتحاد ملاك مجاني 3 سنوات','نادي رياضي ومسار جري','بيت ذكي وتشطيب فندقي']},
- {id:'sv',name:'سكن فيو 3',dist:'شمس العروس',pill:'شمس العروس · جدة',bl:'عمارة',roof:'الملحق',
-  line:'خمس عمائر سكنية في شمس العروس، بجوار شارع فلسطين ونافذة على طريق الملك عبدالله، قريبة من جامعة الملك عبدالعزيز والتحلية ومحطة الحرمين.',
-  sub:'بجوار شارع فلسطين · دقائق من التحلية',
+ {id:'sv',name:'سكن فيو 3',dist:'شمس العروس',pill:'شمس العروس · جدة',bl:'عمارة',roof:'الروف',
+  line:'خمس عمائر سكنية في شمس العروس، قريبة من شارع فلسطين وجسر الملك عبدالله، ومن جامعة الملك عبدالعزيز وممشى التحلية ومحطة قطار الحرمين.',
+  sub:'قريبة من شارع فلسطين وممشى التحلية',
   photos:['sv-hero','sv-front','sv-close','sv-night','sv-street','sv-kitchen','sv-terrace'],roofPhoto:'sv-close',
   wafi:'1256',wafiTo:'2028-08-31',
   pay:[{k:'base',l:'السعر'}],
@@ -49,7 +49,7 @@ const PJ=[
   near:[['شارع فلسطين',''],['جامعة الملك عبدالعزيز',''],['شاطئ نافورة جدة',''],['محطة قطار الحرمين',''],['ممشى التحلية',''],['جسر الملك عبدالله','']],
   bullets:['ضمان إنشائي 30 سنة','تكييف مركزي وسمارت هوم','مدخل فندقي و5 بوابات خاصة','اتحاد ملاك مجاني سنة']},
  {id:'rb',name:'إنارة الربوة',dist:'حي الربوة',pill:'حي الربوة · جدة',bl:'المبنى',roof:'الأخير',
-  line:'مبنى سكني في حي الربوة قرب طريق الأمير ماجد: 28 شقة على أرض 810 م²، تحت الإنشاء، والتسليم المتوقع خلال 15 إلى 18 شهر.',
+  line:'مبنى سكني في حي الربوة قرب طريق الأمير ماجد: 28 شقة على أرض 810 م²، والمشروع تحت الإنشاء.',
   sub:'قرب طريق الأمير ماجد · 5 دقائق من الحديقة',
   photos:['rb-hero','rb-entrance'],roofPhoto:'rb-hero',
   wafi:'',wafiTo:'',
@@ -57,7 +57,7 @@ const PJ=[
   feats:['مصعدان','دخول ذكي','مواقف خاصة','خزان مياه علوي وسفلي','أبواب WPC','نوافذ ألمنيوم قطاع سرايا','تأسيس تكييف سبليت','خرسانة مقاومة','حديد تسليح سابك','قواطع وأفياش الفنار','دهانات جوتن أو الجزيرة','أدوات صحية فيرونا'],
   warr:['ضمان الهيكل الإنشائي 30 سنة','ضمان القواطع والأفياش 10 سنوات','ضمان السباكة 10 سنوات','ضمان الكهرباء 10 سنوات','اتحاد ملاك مجاني سنة'],
   near:[['حديقة الأمير ماجد','5 دقائق'],['عزيز مول','8 دقائق'],['جامعة جدة للطالبات','9 دقائق'],['العرب مول','10 دقائق'],['محطة قطار الحرمين (المطار)','15 دقيقة']],
-  bullets:['ضمان الهيكل 30 سنة','اتحاد ملاك مجاني سنة','مصعدان ودخول ذكي','مواد معتمدة: سابك · الفنار · جوتن']},
+  bullets:['ضمان الهيكل 30 سنة','اتحاد ملاك مجاني سنة','مصعدان ودخول ذكي','مواد من سابك والفنار']},
  {id:'ms',name:'الموسى فيو',dist:'حي طيبة',pill:'حي طيبة · جدة',bl:'المبنى',roof:'الملحق',nf:true,
   line:'20 شقة سكنية في حي طيبة بجدة، من 3 إلى 5 غرف، بمساحات من 94 إلى 150 م².',
   sub:'شقق من 3 إلى 5 غرف في حي طيبة',
@@ -82,41 +82,43 @@ function add(p,b,f,n,o,plan){
   U.push(u);UI[id]=u;t.units.push(u);
 }
 /* سكن فيو 3 */
-const svT121=[[1,215,6,'F',495000],[2,130,4,'F',290000],[3,127,4,'F',290000],[4,127,4,'F',290000],[5,108,4,'B',250000],[6,150,4,'B',325000]],
- svR121=[[1,206,4,'F',465000],[2,246,5,'F',499000],[3,175,4,'B',380000],[4,248,5,'F',565000]],
- svT122=[[1,114,3,'F',260000],[2,123,3,'F',270000],[3,114,3,'F',260000],[4,115,4,'B',260000],[5,115,4,'B',260000]],
+/* أنواع 130 و108 و115 م² وروف 175 ما وردت في كشف المتاح (52 وحدة، الأسعار تبدأ من 260,000)، فما تنعرض */
+const svT121=[[1,215,6,'F',495000],[3,127,4,'F',290000],[4,127,4,'F',290000],[6,150,4,'B',325000]],
+ svR121=[[1,206,4,'F',465000],[2,246,5,'F',499000],[4,248,5,'F',565000]],
+ svT122=[[1,114,3,'F',260000],[2,123,3,'F',270000],[3,114,3,'F',260000]],
  svR122=[[1,186,4,'F',425000],[2,200,4,'F',445000],[3,200,6,'B',435000]],
  svT125=[[1,140,5,'F',350000],[2,140,5,'F',350000],[3,140,5,'B',335000],[4,140,5,'B',335000]],
  svR125=[[1,288,7,'F',599000],[2,288,7,'F',599000]];
 for(const [b,tp,rf,k] of [['121',svT121,svR121,'121'],['122',svT122,svR122,'122'],['123',svT122,svR122,'122'],['124',svT122,svR122,'122'],['125',svT125,svR125,'125']]){
   for(let f=1;f<=4;f++)for(const [n,a,r,fk,c] of tp)add('sv',b,f,n,{a,r,fk,pr:{base:c},lbl:'شقة '+n},`plan-sv-${k}-t${n}`);
-  for(const [n,a,r,fk,c] of rf)add('sv',b,'R',n,{kind:'روف',a,r,fk,pr:{base:c},lbl:'ملحق '+n},`plan-sv-${k}-r${n}`);
+  for(const [n,a,r,fk,c] of rf)add('sv',b,'R',n,{kind:'روف',a,r,fk,pr:{base:c},lbl:'روف '+n},`plan-sv-${k}-r${n}`);
 }
 /* إطلالة تاورز */
 const itPr={136:{p50:519000,p30:529000},94:{p50:369000,p30:379000},114:{p50:389000,p30:399000},230:{p50:800000,p30:830000}};
 const itT=[[1,136,4,'F'],[2,94,3,'F'],[3,94,3,'F'],[4,136,4,'F'],[5,114,3,'B'],[6,114,3,'B'],[7,114,3,'B'],[8,114,3,'B']];
 for(const tw of ['C','D']){
-  for(let f=1;f<=11;f++)for(const [n,a,r,fk] of itT)add('it',tw,f,n,{a,r,fk,pr:itPr[a],lbl:'شقة 0'+n,note:a==114?'قابلة للفصل: استوديو + شقة غرفتين':''},`plan-it-${tw}-t0${n}`);
+  for(let f=1;f<=11;f++)for(const [n,a,r,fk] of itT)add('it',tw,f,n,{a,r,fk,pr:itPr[a],lbl:'شقة 0'+n,note:a==114?'شقق 05 و06 في برج C قابلة للفصل: استوديو + شقة غرفتين':''},`plan-it-${tw}-t0${n}`);
   for(const n of [3,4])add('it',tw,12,n,{a:230,r:5,fk:'B',pr:itPr[230],lbl:'شقة 0'+n},`plan-it-${tw}-f0${n}`);
   add('it',tw,'R',1,{kind:'روف',a:261,fk:'F',pr:{p50:820000,p30:850000},lbl:'روف أمامي'},null);
-  add('it',tw,'R',2,{kind:'روف',a:195,fk:'B',tk:'it-R195B-'+tw,pr:tw=='C'?{p50:680000,p30:700000}:{p50:800000,p30:830000},lbl:'روف خلفي'},null);
+  /* روف 195 في برج D: الكشف يسميه «شقة» وأسعاره نفس صف الـ230، فما ينعرض لين يتأكد من المطور */
+  if(tw=='C')add('it',tw,'R',2,{kind:'روف',a:195,fk:'B',tk:'it-R195B-'+tw,pr:{p50:680000,p30:700000},lbl:'روف خلفي'},null);
 }
 /* نيو هيلز - عمارة 126 */
 const nhPr={F176:{wafi:799000},F88:{wafi:416700},P88:{wafi:405500},B88:{wafi:394500}};
 for(let f=1;f<=4;f++){
-  add('nh','126',f,'1',{a:176,r:5,fk:'F',fac:'أمامية على شارع 42م',pr:nhPr.F176,lbl:'شقة 1'},'plan-nh-176');
-  add('nh','126',f,'a',{a:88,r:2,fk:'F',fac:'أمامية على شارع 42م',pr:nhPr.F88,lbl:'88 أمامية'},'plan-nh-88');
+  add('nh','126',f,'1',{a:176,r:5,fk:'F',pr:nhPr.F176,lbl:'شقة 1'},'plan-nh-176');
+  add('nh','126',f,'a',{a:88,r:2,fk:'F',pr:nhPr.F88,lbl:'88 أمامية'},'plan-nh-88');
   for(const i of [1,2,3])add('nh','126',f,'p'+i,{a:88,r:2,fk:'P',fac:'على ممر المشاة',pr:nhPr.P88,lbl:'88 ممر '+i},'plan-nh-88');
-  for(const i of [1,2])add('nh','126',f,'b'+i,{a:88,r:2,fk:'B',fac:'خلفية على اللاندسكيب',pr:nhPr.B88,lbl:'88 خلفية '+i},'plan-nh-88');
+  for(const i of [1,2])add('nh','126',f,'b'+i,{a:88,r:2,fk:'B',pr:nhPr.B88,lbl:'88 خلفية '+i},'plan-nh-88');
 }
-add('nh','126','R','1',{kind:'روف',a:195,fk:'F',fac:'أمامية على شارع 42م',pr:{wafi:722785},lbl:'روف 195'},null);
-add('nh','126','R','2',{kind:'روف',a:152,fk:'B',fac:'على اللاندسكيب',pr:{wafi:549900},lbl:'روف 152'},null);
+add('nh','126','R','1',{kind:'روف',a:195,fk:'X',fac:'روف',pr:{wafi:722785},lbl:'روف 195'},null);
+add('nh','126','R','2',{kind:'روف',a:152,fk:'X',fac:'روف',pr:{wafi:549900},lbl:'روف 152'},null);
 /* إنارة الربوة */
 const rbM=[[2,99,'F','أمامية',345450,'مدخلان: للصالة وللمجلس'],[3,108,'F','أمامية وغربية',366450],[4,108,'B','خلفية وغربية',341250],[5,99,'B','خلفية',325500,'مدخلان: للصالة وللمجلس'],[6,110,'B','خلفية وشرقية',346500]];
 for(let f=1;f<=4;f++)for(const [m,a,fk,fac,i24,note] of rbM)add('rb','A',f,'m'+m,{a,r:3,fk,fac,tk:'rb-m'+m,pr:{i24},note,baths:3,lbl:'نموذج '+m},'plan-rb-m'+m);
 /* الموسى فيو: العدد من كشف الأسعار (20 وحدة)، والأدوار ما وردت فيه */
 const msT=[['94B',94,3,'B',290000,3],['94F',94,3,'F',310000,4],['120B',120,4,'B',330000,3],['120F',120,4,'F',350000,3],['150B',150,5,'B',390000,3],['150F',150,5,'F',410000,4]];
-msT.forEach(([k,a,r,fk,i24,cnt],row)=>{for(let i=1;i<=cnt;i++)add('ms','A',0,k+i,{a,r,fk,pr:{i24},lbl:'رقم '+i,row,i},null)});
+msT.forEach(([k,a,r,fk,i24,cnt],row)=>{for(let i=1;i<=cnt;i++)add('ms','A',0,k+i,{a,r,fk,pr:{i24},lbl:'الوحدة '+i+' من '+cnt,row,i},null)});
 {const cnt={};for(const t of Object.values(T)){const k=`${t.p}|${t.kind}|${t.a}|${t.fk}`;cnt[k]=(cnt[k]||0)+1}
  for(const t of Object.values(T))if(cnt[`${t.p}|${t.kind}|${t.a}|${t.fk}`]>1){const b=t.units[0];t.tag=b.p=='it'?'برج '+b.b:'عمارة '+b.b}}
 
@@ -135,7 +137,7 @@ const wafiNo=(p,u)=>{const w=S.cfg.wafi||{};if(u&&w[p.id+'-'+u.b])return w[p.id+
 const sched=(p,k)=>{const o=S.sched[p.id]||{};const x=Object.prototype.hasOwnProperty.call(o,k)?o[k]:(DEFSCHED[p.id]||{})[k];return Array.isArray(x)&&x.length?x:null};
 const steps=(p,k,total)=>{const sc=sched(p,k);return sc?sc.map(x=>({l:x.l,p:+x.p,v:Math.round(total*(+x.p)/100)})):null};
 const flName=u=>{const p=P[u.p];if(p.nf)return '';return u.f=='R'?(p.roof=='الأخير'?'الدور الأخير':p.roof):'الدور '+u.f};
-const bName=u=>u.p=='it'?'برج '+u.b:(u.p=='rb'||u.p=='ms')?'':'عمارة '+u.b;
+const bName=u=>u.p=='it'?'برج '+u.b:(u.p=='rb'||u.p=='ms'||u.p=='nh')?'':'عمارة '+u.b;
 const where=u=>[bName(u),flName(u)].filter(Boolean).join(' · ');
 const uName=u=>{const t=typeOf(u);return P[u.p].nf?`${t.a} م² ${FK[t.fk]} · ${u.lbl}`:`${where(u)} · ${u.lbl}`};
 /* السعر المعروض لكل نوع: أقل سعر بين أنظمة الدفع المعتمدة للمشروع (أسعار التقسيط، أو السعر الوحيد في سكن فيو 3) */
@@ -270,7 +272,7 @@ function renderHome(){
   view.innerHTML=`
   <section class="hero"><img class="bg" src="${big('it-sunset')}" srcset="${sm('it-sunset')} 760w, ${big('it-sunset')} 1600w" sizes="100vw" fetchpriority="high" alt="">
    <div class="wrap"><h1><span>تملّك شقتك في جدة</span><span>بخطة دفع تناسبك</span></h1>
-    <p>مشاريع سكنية مختارة من السامي العقارية بأسعار تقسيط معلنة، وكل شقة بدورها ومخططها وحالتها.</p>
+    <p>مشاريع سكنية مختارة من السامي العقارية بأسعار تقسيط معلنة، مع المخططات والأدوار المتوفرة وحالة كل شقة.</p>
     ${offer()?`<a class="heroffer" href="${telHref()}"><b>${esc(offer())}</b><span>تواصل معنا الآن</span></a>`:''}
     <span class="slog">حيث يلتقي السمو بالعمران</span>
     <div class="stats"><div><b class="num">${PJ.length}</b><span>مشاريع</span></div>${known()?`<div><b class="num">${allAv}</b><span>شقة متاحة الآن</span></div>`:`<div><b class="num">${U.length}</b><span>شقة</span></div>`}<div><b class="num">${fmt(minPrice('all'))}</b><span>الأسعار تبدأ من (ريال)</span></div></div>
@@ -334,7 +336,7 @@ function renderProject(p){
   <div class="licbox">${[wafiHTML(p),`رخصة فال السامي العقارية: <b class="num">${esc(fal())}</b>`].filter(Boolean).join('<span class="sep"></span>')}</div>
   ${offer()?`<a class="offerbar" href="${telHref()}"><b>${esc(offer())}</b><span>تواصل معنا الآن · <bdi dir="ltr">${esc(S.cfg.phone||DEF.phone)}</bdi></span></a>`:''}
   <div class="kpis"><div><b>${us.length}</b><span>شقة في المتجر</span></div>${known()?`<div><b>${av}</b><span>متاحة الآن</span></div>`:''}<div><b>${fmt(lo)}</b><span>الأسعار تبدأ من</span></div><div><b>${fmt(hi)}</b><span>أعلى سعر</span></div><div><b><bdi dir="ltr">${Math.min(...ts.map(t=>t.a))}–${Math.max(...ts.map(t=>t.a))}</bdi></b><span>المساحات م²</span></div></div>
-  <section class="sec" style="padding-top:8px"><h2>نظام الدفع</h2><p class="lead">الخيارات المعتمدة في كشف أسعار المشروع.</p>${payPlansHTML(p)}</section>
+  <section class="sec" style="padding-top:8px"><h2>نظام الدفع</h2><p class="lead">${p.pay[0].k=='base'?'السعر المعلن في كشف أسعار المشروع.':'خيارات التقسيط المعتمدة في كشف أسعار المشروع.'}</p>${payPlansHTML(p)}</section>
   <section class="sec" style="padding-top:0"><h2>${p.nf?'الشقق':'الأدوار والشقق'}</h2><p class="lead">${S.editing?'وضع التحديث شغّال: اضغط أي شقة وغيّر حالتها، أو افتح <a href="#board">لوحة الحالة</a> المرتبة.':'كل مربع شقة: اضغطه تفتح صفحتها وتشاركها مع عميل.'}</p><div id="stack">${stackHTML(p)}</div></section>
   <section class="sec" style="padding-top:0"><h2>أنواع الشقق والأسعار</h2>
    <div class="box scroll"><table class="types"><thead><tr><th>النوع</th><th>المساحة</th><th>الغرف</th><th>الإطلالة</th>${p.pay.map(o=>`<th>${esc(o.l)}</th>`).join('')}${known()?'<th>المتاح</th>':''}</tr></thead>
@@ -391,7 +393,7 @@ function renderUnit(u){
       <button class="btn" id="savePr" data-type="${t.key}">حفظ الأسعار</button></div></div>
    </div>
   </div>
-  <section class="sec"><div class="two"><div class="box"><h3>نظام الدفع</h3><div class="payo">${payDetail(u)}</div>${p.pay[0].k=='base'?'<p class="small" style="margin-top:10px">تواصل معنا لمعرفة خيارات السداد المتاحة.</p>':''}${calcHTML(u)}</div>
+  <section class="sec"><div class="two"><div class="box"><h3>نظام الدفع</h3><div class="payo">${payDetail(u)}</div>${p.pay[0].k=='base'?'<p class="small" style="margin-top:10px">تواصل معنا لمعرفة خيارات السداد المتاحة.</p>':''}</div>
    <div class="box"><h3>الترخيص</h3><div class="licbox" style="background:transparent;padding:0">${w?`ترخيص البيع على الخارطة (وافي): <b class="num">${esc(w)}</b>`:(S.editing?'<span>ناقص: رقم ترخيص وافي (من الإعدادات)</span>':'')}</div><p class="small">رخصة فال السامي العقارية: <b class="num">${esc(fal())}</b>${S.cfg.ad?` · ترخيص الإعلان: <b class="num">${esc(S.cfg.ad)}</b>`:''}</p>
    ${p.warr.length?`<h3 style="margin-top:14px">الضمانات</h3><div class="tags">${p.warr.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
    <p style="margin-top:14px"><a class="btn" href="#p-${p.id}">كل شقق ${esc(p.name)}</a></p></div></div></section></div>`;
@@ -663,7 +665,7 @@ async function drawPost(u,o){
   const Y0=1192,LH=460;
   rr(x,64,Y0,330,LH,28);x.fillStyle='#fff';x.fill();
   let pl=null;try{if(u.plan)pl=await loadImg(pimg(u.plan))}catch(e){}
-  if(pl){contain(x,pl,86,Y0+22,286,LH-70);tx(x,'مخطط تخيلي',229,Y0+LH-20,20,600,'#5B6B82','center')}
+  if(pl){contain(x,pl,86,Y0+22,286,LH-70);tx(x,'مخطط استرشادي',229,Y0+LH-20,20,600,'#5B6B82','center')}
   else{x.save();rr(x,64,Y0,330,LH,28);x.clip();let alt=null;try{const ph=p.roofPhoto||p.photos[1];if(ph)alt=await loadImg(big(ph))}catch(e){}
     if(alt){cover(x,alt,64,Y0,330,LH);const gg=x.createLinearGradient(0,Y0+LH-120,0,Y0+LH);gg.addColorStop(0,'rgba(8,30,61,0)');gg.addColorStop(1,'rgba(8,30,61,.85)');x.fillStyle=gg;x.fillRect(64,Y0,330,LH);tx(x,'صورة تخيلية',229,Y0+LH-22,20,600,'#E4ECF8','center')}
     else{x.fillStyle='#0C2A55';x.fillRect(64,Y0,330,LH);grooves(x,64,Y0,330,LH,.08);if(icon){x.globalAlpha=.85;contain(x,icon,169,Y0+90,120,190);x.globalAlpha=1}tx(x,'المخطط يُرسل عند الطلب',229,Y0+LH-60,23,700,'#E4ECF8','center','Cairo',290)}
