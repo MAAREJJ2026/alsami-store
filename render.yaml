@@ -1,0 +1,23 @@
+# خدمة حالة الشقق لمتجر السامي العقارية
+# DATABASE_URL يجي من قاعدة بيانات المنصة مباشرة بالمرجع (fromDatabase)،
+# بدون نسخ أي كلمة مرور. الخدمة تكتب في مخطط store فقط.
+# قاعدة البيانات نفسها تديرها المنصة، وما تنعرّف هنا.
+services:
+  - type: web
+    name: alsami-store-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: api
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: alsami-realestate-db
+          property: connectionString
