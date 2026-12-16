@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="السامي العقارية">
 <meta property="og:title" content="متجر السامي العقارية | شقق للتملّك في جدة">
-<meta property="og:description" content="أسعار معلنة، كاش أو تقسيط، والدور والمخطط وحالة كل شقة.">
+<meta property="og:description" content="أسعار تقسيط معلنة، وخصم خاص 10% لعملاء السامي، والدور والمخطط وحالة كل شقة.">
 <meta property="og:image" content="https://alsami-store.onrender.com/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,8 +66,9 @@ h1,h2,h3{line-height:1.15;margin:0}
   <div class="owner" id="owner" hidden>
     <div class="wrap">
       <b>وضع التحديث</b>
-      <span class="ohint">اضغط أي شقة في مخطط الأدوار وغيّر حالتها</span>
-      <label class="who">اسمك<input id="whoIn" maxlength="40" placeholder="يظهر في السجل"></label>
+      <span class="ohint">اختر الحالة من الأزرار الملونة تحت كل شقة</span>
+      <label class="who">اسمك<input id="whoIn" maxlength="40" placeholder="للسجل"></label>
+      <a class="btn" href="#board">لوحة الحالة</a>
       <a class="btn" href="#log">السجل</a>
       <button class="btn" id="cfgBtn">الإعدادات</button>
       <button class="btn" id="editOff">إنهاء</button>
@@ -266,8 +267,9 @@ h1,h2,h3{line-height:1.15;margin:0}
   <div class="sheet" style="max-width:640px">
     <div class="hd"><h2 id="cfT">إعدادات المتجر والبوستات</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
     <div class="form">
-      <label>رقم التواصل الظاهر في البوست<input id="cfPhone" inputmode="tel"></label>
-      <label>رقم رخصة فال<input id="cfFal"></label>
+      <label>رقم التواصل الظاهر في البوست<input id="cfPhone" inputmode="tel" dir="ltr"></label>
+      <label>رقم رخصة فال<input id="cfFal" inputmode="numeric"></label>
+      <label>نص العرض (يطلع في الموقع والبوستات، واتركه فاضي لإخفائه)<input id="cfOffer" maxlength="80"></label>
       <label>رقم ترخيص الإعلان (اختياري)<input id="cfAd"></label>
       <div id="cfWafi" class="form"></div>
       <h3 style="margin-top:8px">نسب الدفعات</h3>
@@ -285,18 +287,102 @@ h1,h2,h3{line-height:1.15;margin:0}
     <div class="form">
       <p class="small" id="stSub"></p>
       <div class="seg3" id="stSeg"><button class="btn a" data-st="a">متاحة</button><button class="btn r" data-st="r">محجوزة</button><button class="btn s" data-st="s">مباعة</button></div>
-      <label>ملاحظة (اسم العميل أو رقم العقد)<input id="stNote" maxlength="120"></label>
+      <label>رقم الحجز أو العقد (بدون اسم العميل أو جواله، لأن الرابط عام)<input id="stNote" maxlength="120"></label>
       <button class="btn pri" id="stSave">حفظ الحالة</button>
     </div>
   </div>
 </div>
 
+<style>
+/* ألوان الحالة: متاحة أخضر · محجوزة بنفسجي · مباعة أحمر (بدون أصفر أو ذهبي أو نحاسي) */
+:root{--avS:#0B7A4B;--resS:#6A3FD2;--soldS:#C0262D;
+ --av:light-dark(#0B7A4B,#6FD8A6);--avbg:light-dark(#E1F3EA,#0F2E24);
+ --res:light-dark(#6A3FD2,#BCA6F6);--resbg:light-dark(#EEE8FC,#251B45);
+ --sold:light-dark(#C0262D,#F49CA1);--soldbg:light-dark(#FBE6E7,#3A1C22)}
+.cell{background:var(--avS)}
+.status{background:var(--avS)}
+.seg3 .btn.a[aria-pressed=true]{background:var(--avS);border-color:var(--avS)}.seg3 .btn.r[aria-pressed=true]{background:var(--resS);border-color:var(--resS)}.seg3 .btn.s[aria-pressed=true]{background:var(--soldS);border-color:var(--soldS)}
+.tagS.a{background:var(--avbg);color:var(--av)}
+.ca{color:var(--av)}.cr{color:var(--res)}.cs{color:var(--sold)}
+/* العرض: خصم خاص لعملاء السامي */
+.offer{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:8px 0 2px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1.5px dashed var(--blue)}
+.offer b{color:var(--blue2);font-weight:800;font-size:15px}.offer span{font-size:13px;color:var(--mute);font-weight:700}
+.heroffer{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:16px;background:#fff;color:var(--navy);border-radius:14px;padding:10px 16px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.heroffer b{font-size:18px;font-weight:800}.heroffer span{font-weight:700;color:var(--blue)}
+.offerbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:14px 0;background:var(--blue);color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none}
+.offerbar b{font-size:18px;font-weight:800}.offerbar span{font-weight:700;color:#D6E4F7}
+.licbox .sep{display:inline-block;width:1px;height:18px;background:var(--line)}
+/* لوحة الحالة */
+.bwarn{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;margin:10px 0}
+.bproj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.bp{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit}
+.bp[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.bp b{font-size:16px;font-weight:800}.bp small{color:var(--mute);font-weight:700}
+.dots{display:inline-flex;flex-wrap:wrap;gap:4px 10px;font-weight:800;font-size:14px;font-family:Saira,Cairo,sans-serif}
+.dots .d{display:inline-flex;align-items:center;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dots .a i{background:var(--avS)}.dots .r i{background:var(--resS)}.dots .s i{background:var(--soldS)}
+.bb{margin:4px 0 6px}
+.bfil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+.seg4{display:flex;flex-wrap:wrap;gap:6px}
+.seg4 button{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.seg4 button small{font-family:Saira,Cairo,sans-serif;font-weight:700;opacity:.85}
+.seg4 .f-all[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg4 .f-a[aria-pressed=true]{background:var(--avS);border-color:var(--avS);color:#fff}
+.seg4 .f-r[aria-pressed=true]{background:var(--resS);border-color:var(--resS);color:#fff}
+.seg4 .f-s[aria-pressed=true]{background:var(--soldS);border-color:var(--soldS);color:#fff}
+#bq{flex:1 1 180px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+.bfl{margin:16px 0 22px}
+.bfl h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:19px;font-weight:800;padding:6px 0 8px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.bfl h3 small{color:var(--mute);font-weight:700;font-size:14px}
+.ucs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,200px),1fr));gap:12px}
+.uc{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.uc.s-a{border-color:color-mix(in srgb,var(--avS) 40%,transparent)}.uc.s-r{border-color:var(--resS)}.uc.s-s{border-color:var(--soldS)}
+.uth{position:relative;display:block;aspect-ratio:4/3;background:#fff}
+.uth img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}.uth img.ph{object-fit:cover;padding:0}
+.uph{position:absolute;inset:0;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;padding:8px;text-align:center}
+.ust{position:absolute;top:8px;inset-inline-start:8px;border-radius:99px;padding:2px 10px;font-weight:800;font-size:13px;color:#fff;background:var(--avS)}
+.s-r .ust{background:var(--resS)}.s-s .ust{background:var(--soldS)}.s-u .ust{background:#56667E}
+.ub{padding:8px 10px 2px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ub b{font-size:16px;font-weight:800}.ub small{color:var(--mute);font-weight:600;font-size:13px}.ub .un{color:var(--ink);font-weight:700}
+.sb3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 10px}
+.sb3 button{min-height:44px;border-radius:10px;border:1.5px solid;background:transparent;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:0 2px}
+.sb3 .sa{color:var(--av);border-color:color-mix(in srgb,var(--avS) 55%,transparent)}
+.sb3 .sr{color:var(--res);border-color:color-mix(in srgb,var(--resS) 55%,transparent)}
+.sb3 .ss{color:var(--sold);border-color:color-mix(in srgb,var(--soldS) 55%,transparent)}
+.sb3 .sa[aria-pressed=true]{background:var(--avS);border-color:var(--avS);color:#fff}
+.sb3 .sr[aria-pressed=true]{background:var(--resS);border-color:var(--resS);color:#fff}
+.sb3 .ss[aria-pressed=true]{background:var(--soldS);border-color:var(--soldS);color:#fff}
+.sb3.busy{opacity:.55;pointer-events:none}
+.sbar{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 6px}
+.sbar .sbh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;margin-bottom:8px}
+.sbar .sbh small{color:var(--mute);font-weight:600}
+.sbar .sb3{padding:0}.sbar .sb3 button{min-height:54px;font-size:17px}
+.lnk{background:none;border:0;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer;padding:10px 0;font-size:15px}
+/* شريط وضع التحديث صف واحد على الجوال، والرأس ما يثبت فيه عشان ما ياكل الشاشة */
+@media(max-width:700px){
+ body.editing .top{position:static}
+ .owner .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;min-height:56px;padding-block:6px}
+ .owner .wrap::-webkit-scrollbar{display:none}
+ .owner .wrap > *{flex:none}
+ .owner .btn{min-height:44px;padding:0 12px;font-size:14px}
+ .who input{width:96px;min-height:44px}
+}
+.chip{min-width:44px}
+.crumb a{display:inline-block;padding:8px 0}
+.ebtn{min-height:44px}
+/* النصوص الطويلة ما توسّع الصفحة */
+.edit .small,.sbar .small,.logl li,.logl .n,.logl .t span,.ub .un{overflow-wrap:anywhere}
+/* الرسالة السريعة ما تغطي أزرار النوافذ */
+body:has(.modal.on) .toast{bottom:auto;top:84px}
+/* الفلاتر تنلف على الجوال بدل ما تنقص من الطرف */
+@media(max-width:700px){.frow.chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}.frow.chips > *{flex:initial}}
+</style>
 <div class="toast" id="toast" role="status"></div>
 
 <footer class="foot">
   <div class="wrap">
     <img src="img/logo-h-white.svg" alt="السامي العقارية">
-    <div>الأسعار والتوفر تتأكد قبل الحجز. الصور تخيلية للمشاريع.<br><span id="footFal"></span><br>للتواصل: <b id="footPhone" class="num"></b></div>
+    <div>الأسعار والتوفر تتأكد قبل الحجز. الصور تخيلية للمشاريع.<br><span id="footFal"></span><br>للتواصل: <b id="footPhone" class="num" dir="ltr"></b></div>
   </div>
 </footer>
 
